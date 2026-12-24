@@ -4533,7 +4533,7 @@ function renderKwLib(){
   sum.textContent = rows.length ? ("共 " + rows.length + " 个词 · 可用 " +
     rows.filter(function(r){ return !r.dead; }).length + " · 暂停 " +
     rows.filter(function(r){ return r.dead; }).length +
-    " · 采集按使用次数从少到多选词 · 点词可复制，右侧可改/删") : "还没有检索词";
+    " · 采集按使用次数从少到多轮转 · 用/试/中/增=知网通道，OA/书=其他通道 · 点词可复制，右侧可改/删") : "还没有检索词";
   if(!out.length){
     list.innerHTML = '<p class="hint" style="padding:18px 4px">没有匹配的词。</p>';
     return;
@@ -4543,8 +4543,10 @@ function renderKwLib(){
     var cat = [r.group, KWD[r.domain] || r.domain, r.cat].filter(Boolean).join(" · ");
     return '<div class="kwrow"><b title="点击复制" data-copy="' + esc(r.k) + '">' + esc(r.k) + "</b>" +
       '<span class="kwcat">' + esc(cat) + "</span>" +
-      '<span class="kwnum">用 ' + (r.runs || 0) + " · 试 " + (r.attempts || 0) +
-        " · 中 " + r.hits + (r.oa_runs ? " · OA " + r.oa_runs : "") + "</span>" +
+      '<span class="kwnum" title="知网：用=轮转次数，试=请求次数，中=抓到条数（含重复），增=新入库；OA=OpenAlex 次数；书=书通道次数">' +
+        "用 " + (r.runs || 0) + " · 试 " + (r.attempts || 0) + " · 中 " + (r.hits || 0) +
+        " · 增 " + (r.added || 0) + (r.oa_runs ? " · OA " + r.oa_runs : "") +
+        (r.book_runs ? " · 书 " + r.book_runs : "") + "</span>" +
       '<span class="kwcat">' + (r.last || "—") + (r.dead ? ' <i class="kwoff">暂停</i>' : "") + "</span>" +
       (SRV.on ? '<span class="kwacts"><i data-kwedit="' + esc(r.k) + '">改</i>' +
         '<i data-kwdel="' + esc(r.k) + '">删</i></span>' : "") +
